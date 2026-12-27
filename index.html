@@ -10,8 +10,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Трёхмерная экспедиция от лагеря до вершины и обратно. Соло или с командой.">
 <link rel="manifest" href="./manifest.webmanifest">
-<link rel="apple-touch-icon" sizes="180x180" href="./summit-180.png">
-<link rel="icon" sizes="192x192" type="image/png" href="./summit-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./ice-180.png">
+<link rel="icon" sizes="192x192" type="image/png" href="./ice-192.png">
 <title>SUMMIT · Beyond the Limit</title>
 <style>
 *{box-sizing:border-box;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
@@ -20,14 +20,16 @@ html,body{width:100%;height:100%;overscroll-behavior:none;overflow:hidden;margin
 #canvas{width:100%;height:100%;display:block;outline:none;touch-action:none}
 #edges{position:absolute;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
 #loading,#rotate{position:fixed;inset:0;display:grid;align-content:center;justify-items:center;padding:max(env(safe-area-inset-top),18px) 9vw max(env(safe-area-inset-bottom),18px);background:#050c14;text-align:center;gap:8px}
-#loading{transition:opacity .25s}
+#loading{transition:opacity .35s;background:radial-gradient(ellipse at 50% 34%,#0d2b49,#020912 72%)}#loading .mark,#rotate .mark{border-radius:24%}
+
 .mark{width:clamp(68px,20vh,128px);margin-bottom:-4px}
 b{font-weight:850;font-size:clamp(31px,8.8vh,64px);line-height:1;letter-spacing:.045em}
 .subtitle{font-size:clamp(10px,2.2vh,15px);letter-spacing:.34em;padding-left:.34em;font-weight:600}
 .track{margin:clamp(12px,4vh,34px) 0 4px;width:min(52vw,320px);background:#34465a;height:4px;overflow:hidden;border-radius:3px}
-#fill{height:100%;background:#ff803e;width:5%;transition:width .2s ease-out}
+#fill{height:100%;background:linear-gradient(100deg,#2479fa,#6df3ff,#2479fa) 0 0/200% 100%;width:5%;transition:width .2s ease-out}
+@media(prefers-reduced-motion:no-preference){#fill{animation:iceflow 2.4s linear infinite}#loading .mark{animation:frost 3s ease-in-out infinite alternate}}@keyframes iceflow{to{background-position:200% 0}}@keyframes frost{from{box-shadow:0 0 12px #1acaff11}to{box-shadow:0 0 52px #1acaff55;transform:translateY(-4px)}}
 #message{font-size:15px;color:#c5d8e7;line-height:1.42;max-width:36rem}
-button{font:600 17px inherit;border:0;border-radius:6px;background:#fc853d;color:#071320;padding:13px 26px;cursor:pointer}
+button{font:600 17px inherit;border:0;border-radius:6px;background:#59deff;color:#071320;padding:13px 26px;cursor:pointer}
 #rotate{display:none;gap:20px}
 #rotate strong{font-size:21px}
 #rotate p{color:#c5d8e7;line-height:1.45;margin:0;max-width:310px;font-size:15px}
@@ -52,7 +54,7 @@ body.welcome #game,body.welcome #loading,body.welcome #rotate{display:none}
 .net-secondary{background:#28485e;color:#eff8ff}
 #net-status{font-size:14px;color:#c5d8e7;line-height:1.35;min-height:20px;margin:8px 0 0}
 .net-roomline{display:flex;gap:10px;justify-content:space-between;align-items:center}
-#net-room-code{font-size:32px;letter-spacing:.17em;font-weight:850;font-variant-numeric:tabular-nums;color:#ffad72}
+#net-room-code{font-size:32px;letter-spacing:.17em;font-weight:850;font-variant-numeric:tabular-nums;color:#92eeff}
 #net-info{font-size:15px;color:#c3d7e5;margin:6px 0}
 #net-players{list-style:none;padding:0;margin:6px 0 12px;display:grid;gap:5px}
 #net-players li{display:flex;align-items:center;justify-content:space-between;background:#0b1d2c;border-radius:6px;padding:8px 10px;font-size:15px}
@@ -94,7 +96,7 @@ body.welcome #game,body.welcome #loading,body.welcome #rotate{display:none}
 <p>Покори восемь легендарных вершин мира<br class="wide"> в одиночку или в команде до 6 игроков.</p>
 <div class="actions"><button id="startgame" aria-label="PLAY NOW — Начать игру" class="primary"><svg viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 4Q5 1 8 3l13 8q1.5 1 0 2L8 21q-3 2-3-1Z"/></svg>PLAY NOW</button>
 <button id="net-welcome" class="glass"><svg><use href="#friends"/></svg>Онлайн с друзьями</button></div>
-<a class="saved-link" href="https://summit-beyond-limit-74k.fancywolf131073.chatgpt.site/?v=11&amp;play=1">Открыть прежние сохранения</a><p class="host-note">Соло на GitHub · Онлайн на игровом сервере</p>
+<a class="saved-link" href="https://summit-beyond-limit-74k.fancywolf131073.chatgpt.site/?v=12&amp;play=1">Открыть прежние сохранения</a><p class="host-note">Соло на GitHub · Онлайн на игровом сервере</p>
 </div></div>
 <div class="beacon" aria-hidden="true"><i></i><div>Эверест <span>8 849 м</span></div></div>
 <a class="scroll" href="#peaks" aria-label="К моделям гор"><svg viewBox="0 0 24 24"><path d="m5 5 7 7 7-7m-14 7 7 7 7-7"/></svg></a>
@@ -128,9 +130,9 @@ body.welcome #game,body.welcome #loading,body.welcome #rotate{display:none}
 <script src="./expedition11.js" defer></script>
 <div id="game"><div id="edges" aria-hidden="true"></div>
 <canvas id="canvas" tabindex="0" aria-label="SUMMIT. Восхождение в горах."></canvas></div>
-<div id="loading"><img class="mark" alt="" src="./summit-180.png"><b>SUMMIT</b><div class="subtitle">BEYOND THE LIMIT</div><div class="track"><div id="fill"></div></div>
+<div id="loading"><img class="mark" alt="" src="./ice-180.png"><b>SUMMIT</b><div class="subtitle">BEYOND THE LIMIT</div><div class="track"><div id="fill"></div></div>
 <div id="message" role="status">Подготовка базового лагеря</div><button id="retry" hidden>Повторить</button><button id="retry-lite" hidden>Лёгкий режим</button></div>
-<section id="rotate"><img class="mark" alt="" src="./summit-180.png"><strong>Поверните телефон</strong><p>Для игры нужен горизонтальный экран. Если поворот заблокирован, отключите блокировку ориентации.</p></section>
+<section id="rotate"><img class="mark" alt="" src="./ice-180.png"><strong>Поверните телефон</strong><p>Для игры нужен горизонтальный экран. Если поворот заблокирован, отключите блокировку ориентации.</p></section>
 
 <section id="net-dialog" hidden role="dialog" aria-modal="true" aria-label="Онлайн-экспедиция"><div class="net-card"><div class="net-head"><div><small>SUMMIT CO-OP · 6 ИГРОКОВ</small><h2>Онлайн</h2></div><button id="net-close" class="net-close" aria-label="Закрыть">✕</button></div><p>Комнаты и прежний онлайн-прогресс работают на действующем игровом сервере SUMMIT. Переход не создаёт новый аккаунт.</p><div class="net-grid"><div class="net-box"><label>Создать комнату</label><p>Открой сервер и нажми «Онлайн с друзьями».</p><button id="net-create">Перейти на сервер</button></div><div class="net-box"><label for="net-code">Код комнаты друга</label><input id="net-code" maxlength="6" placeholder="ABC123" autocapitalize="characters" autocomplete="off" spellcheck="false"><button id="net-join" class="net-secondary">Войти по коду</button></div></div><select id="net-mountain" hidden><option value="0">Белуха</option><option value="1">Эверест</option><option value="2">К2</option><option value="3">Латок II</option><option value="4">Эльбрус</option><option value="5">Казбек</option><option value="6">Монблан</option><option value="7">Маттерхорн</option></select><p id="net-status" role="status">Онлайн откроется на прежнем адресе.</p></div></section>
 <script src="./online-v10.js"></script>
@@ -155,7 +157,7 @@ body.welcome #game,body.welcome #loading,body.welcome #rotate{display:none}
     document.body.classList.remove('welcome');
     window.scrollTo(0,0);
     const script=document.createElement('script');
-    script.src='./boot-7beeacd66461.js';
+    script.src='./boot-0730973cff64.js';
     script.onerror=()=>{
       document.getElementById('message').textContent='Не удалось загрузить игру. Проверьте интернет.';
       document.getElementById('retry').hidden=false;

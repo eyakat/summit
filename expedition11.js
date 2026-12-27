@@ -49,7 +49,7 @@ async function health(){
  checking=true;
  const now=performance.now(),abort=new AbortController(),timer=setTimeout(()=>abort.abort(),6000);
  try{
-  await new Promise((resolve,reject)=>{const probe=new Image();probe.onload=resolve;probe.onerror=reject;abort.signal.addEventListener('abort',()=>{probe.src='';reject(Error('timeout'))},{once:true});probe.src='https://summit-beyond-limit-74k.fancywolf131073.chatgpt.site/summit-180.png?probe='+Date.now()});
+  await new Promise((resolve,reject)=>{const probe=new Image();probe.onload=resolve;probe.onerror=reject;abort.signal.addEventListener('abort',()=>{probe.src='';reject(Error('timeout'))},{once:true});probe.src='https://summit-beyond-limit-74k.fancywolf131073.chatgpt.site/ice-180.png?probe='+Date.now()});
   $('.status').classList.add('up');$('#health').textContent='Сайт игры доступен';$('#latency').textContent=Math.round(performance.now()-now)+' мс';
  }catch{
   $('.status').classList.remove('up');$('#health').textContent='Нет связи с сайтом игры';$('#latency').textContent='— мс';

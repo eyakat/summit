@@ -3,11 +3,11 @@
   "id": "./", "scope": "./", "start_url": "./",
   "display": "standalone", "display_override": ["fullscreen", "standalone"],
   "orientation": "landscape", "description": "От базового лагеря до вершины и обратно. Восемь маршрутов в горах, соло и в связке.",
-  "background_color": "#0b1b2b", "theme_color": "#0b1b2b",
+  "background_color": "#041326", "theme_color": "#041326",
   "categories": ["games","sports"],
   "icons": [
-    {"src": "summit-192.png", "sizes": "192x192", "type": "image/png"},
-    {"src": "summit-512.png", "sizes": "512x512", "type": "image/png"},
-    {"src": "summit-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+    {"src": "ice-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "ice-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "ice-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
   ]
 }
