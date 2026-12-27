@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#0b1b2b">
+<meta name="theme-color" content="#050c14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="SUMMIT">
@@ -15,11 +15,11 @@
 <title>SUMMIT · Beyond the Limit</title>
 <style>
 *{box-sizing:border-box;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
-html,body{width:100%;height:100%;overscroll-behavior:none;overflow:hidden;margin:0;background:#0b1b2b;color:white;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+html,body{width:100%;height:100%;overscroll-behavior:none;overflow:hidden;margin:0;background:#050c14;color:white;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 #game{position:fixed;inset:0;touch-action:none;overflow:hidden;height:100%;height:100dvh}
 #canvas{width:100%;height:100%;display:block;outline:none;touch-action:none}
 #edges{position:absolute;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
-#loading,#rotate{position:fixed;inset:0;display:grid;align-content:center;justify-items:center;padding:max(env(safe-area-inset-top),18px) 9vw max(env(safe-area-inset-bottom),18px);background:#0b1b2b;text-align:center;gap:8px}
+#loading,#rotate{position:fixed;inset:0;display:grid;align-content:center;justify-items:center;padding:max(env(safe-area-inset-top),18px) 9vw max(env(safe-area-inset-bottom),18px);background:#050c14;text-align:center;gap:8px}
 #loading{transition:opacity .25s}
 .mark{width:clamp(68px,20vh,128px);margin-bottom:-4px}
 b{font-weight:850;font-size:clamp(31px,8.8vh,64px);line-height:1;letter-spacing:.045em}
@@ -33,7 +33,7 @@ button{font:600 17px inherit;border:0;border-radius:6px;background:#fc853d;color
 #rotate p{color:#c5d8e7;line-height:1.45;margin:0;max-width:310px;font-size:15px}
 @media(orientation:portrait) and (pointer:coarse){#rotate{display:grid}}
 /* The welcome screen is independent of the game engine, so it loads immediately. */
-body.welcome{overflow:auto;background:#0b1b2b}
+body.welcome{overflow:auto;background:#050c14}
 body.welcome #game,body.welcome #loading,body.welcome #rotate{display:none}
 #net-dialog[hidden],#net-form[hidden],#net-wait[hidden],#net-start[hidden]{display:none!important}
 #net-dialog{position:fixed;inset:0;z-index:30;background:rgba(5,15,25,.89);overflow:auto;touch-action:pan-y;display:grid;place-items:center;padding:max(15px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(15px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
@@ -62,8 +62,8 @@ body.welcome #game,body.welcome #loading,body.welcome #rotate{display:none}
 @media(orientation:landscape) and (max-height:430px){.net-card{padding:12px 16px}.net-head{margin-bottom:5px}.net-grid{margin:8px 0}.net-box{padding:8px}#net-dialog{place-items:center}}
 #retry-lite{color:#fff;background:#36556c}#retry-lite[hidden],#retry[hidden]{display:none!important}
 </style>
-<link rel="preload" href="./anton.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="./expedition10.css">
+<link rel="preload" href="./aurora.webp" as="image">
+<link rel="stylesheet" href="./expedition11.css">
 </head>
 <body class="welcome">
 <main id="intro">
@@ -76,41 +76,56 @@ body.welcome #game,body.welcome #loading,body.welcome #rotate{display:none}
 <symbol id="friends" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20v-1a7 5 0 0 1 14 0v1M16 5a3.3 3.3 0 0 1 0 6.4m2 3q4 1 4 5"/></symbol>
 </defs></svg>
 <section id="home">
-<div class="landscape"><img src="./summit-dawn.webp" fetchpriority="high" alt=""><div class="glow"></div><canvas id="snow"></canvas></div>
+<div class="landscape"><img src="./aurora.webp" fetchpriority="high" alt=""><div class="glow"></div><canvas id="snow"></canvas></div>
 <header class="wrap"><a class="brand" href="#home"><svg><use href="#mark"/></svg>SUMMIT</a>
-<nav><a href="#home" class="active">Главная</a><a href="#gallery">Галерея</a><a href="#peaks">Вершины</a></nav>
+<nav><a href="#home" class="active">Главная</a><a href="#peaks">Вершины</a><a href="#gallery">Галерея</a><a id="manual" href="#guide">Как играть</a></nav>
 <div class="tools"><button id="sound" class="circle" aria-pressed="false" aria-label="Включить звук ветра" title="Звук ветра"><span></span><span></span><span></span><span></span><span></span></button>
 <button class="install" id="instructions"><svg><use href="#down"/></svg>Установить</button>
 <button id="burger" aria-label="Меню" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M2 7h20M2 16h20"/></svg></button></div></header>
 <div class="wrap stage"><div class="copy">
-<h1>SUMMIT</h1>
+<div class="status" role="status"><i></i><span id="health">Проверка сайта игры</span><em></em><svg viewBox="0 0 20 18"><path d="M2 16v-2m5 2V9m5 7V6m5 10V2"/></svg><span id="latency">— мс</span></div>
+<h1 aria-label="SUMMIT"><svg viewBox="0 0 638 100" aria-hidden="true"><defs><linearGradient id="steel" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".54" stop-color="#effaff"/><stop offset="1" stop-color="#afd1e4"/></linearGradient></defs>
+<g fill="url(#steel)" stroke="none">
+<path d="M0 78h73V61H14L0 47V14L14 0h83v22H24v17h59l14 14v33L83 100H0Z"/>
+<path d="M110 0h25v77h50V0h25v84l-16 16h-68l-16-16Z"/>
+<path id="letter" d="M225 100V0h26l36 51 36-51h26v100h-25V40l-32 46h-10l-32-46v60Z"/>
+<use href="#letter" x="139"/><path d="M504 0h26v100h-26zM543 0h95v23h-35v77h-25V23h-35Z"/></g></svg></h1>
 <div class="strap">BEYOND THE LIMIT</div>
 <p>Покори восемь легендарных вершин мира<br class="wide"> в одиночку или в команде до 6 игроков.</p>
-<div class="actions"><button id="startgame" class="primary"><svg viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 4Q5 1 8 3l13 8q1.5 1 0 2L8 21q-3 2-3-1Z"/></svg>Начать игру</button>
+<div class="actions"><button id="startgame" aria-label="PLAY NOW — Начать игру" class="primary"><svg viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 4Q5 1 8 3l13 8q1.5 1 0 2L8 21q-3 2-3-1Z"/></svg>PLAY NOW</button>
 <button id="net-welcome" class="glass"><svg><use href="#friends"/></svg>Онлайн с друзьями</button></div>
-<label id="lite-toggle"><input type="checkbox" id="lite-mode"><span></span>Лёгкий режим</label>
-<a class="saved-link" href="https://summit-beyond-limit-74k.fancywolf131073.chatgpt.site/?v=10&amp;play=1">Открыть прежние сохранения</a><p class="host-note">Соло на GitHub · Онлайн на игровом сервере</p>
+<a class="saved-link" href="https://summit-beyond-limit-74k.fancywolf131073.chatgpt.site/?v=11&amp;play=1">Открыть прежние сохранения</a><p class="host-note">Соло на GitHub · Онлайн на игровом сервере</p>
 </div></div>
-<div class="locator"><svg viewBox="0 0 24 24"><path d="M12 22S4.5 14 4.5 9.5a7.5 7.5 0 1 1 15 0C19.5 14 12 22 12 22Z"/><circle cx="12" cy="9.5" r="2.7"/></svg>Эверест <i></i> 8 849 м</div>
-<a class="scroll" href="#gallery" aria-label="К галерее"><svg viewBox="0 0 24 24"><path d="m5 5 7 7 7-7m-14 7 7 7 7-7"/></svg></a>
+<div class="beacon" aria-hidden="true"><i></i><div>Эверест <span>8 849 м</span></div></div>
+<a class="scroll" href="#peaks" aria-label="К моделям гор"><svg viewBox="0 0 24 24"><path d="m5 5 7 7 7-7m-14 7 7 7 7-7"/></svg></a>
 </section>
-<section class="wrap" id="gallery"><div class="row"><h2>Кадры из игры</h2><div class="arrows"><button class="prev circle" aria-label="Назад"><svg><use href="#arrow"/></svg></button><button class="next circle" aria-label="Вперёд"><svg><use href="#arrow"/></svg></button></div></div>
-<div id="film"></div></section>
-<section class="wrap" id="peaks"><div class="row"><h2>Вершины</h2><div class="arrows"><small id="number"></small><button class="prev circle" aria-label="Предыдущая вершина"><svg><use href="#arrow"/></svg></button><button class="next circle" aria-label="Следующая вершина"><svg><use href="#arrow"/></svg></button></div></div>
-<div class="atlas"><div id="map"><canvas id="relief" aria-label="Модель рельефа. Проведи по ней, чтобы повернуть"></canvas><div class="hint">↔ &nbsp; Вращай рельеф</div></div>
+<section class="wrap" id="peaks"><div class="row"><h2>Вершины <span class="badge">3D</span></h2><div class="arrows"><small id="number"></small><button class="prev circle" aria-label="Предыдущая вершина"><svg><use href="#arrow"/></svg></button><button class="next circle" aria-label="Следующая вершина"><svg><use href="#arrow"/></svg></button></div></div>
+<div class="atlas"><div id="map"><canvas id="relief" aria-label="Модель рельефа. Проведи по ней, чтобы повернуть"></canvas><div class="hint">↔ &nbsp; Перетащи, чтобы повернуть</div></div>
 <div class="details" aria-live="polite"><small id="range"></small><h3 id="mountain"></h3><div id="facts"></div><p id="route"></p><button class="glass" id="makeRoom"><svg><use href="#friends"/></svg>Собрать команду</button></div></div>
 <div id="tabs"></div></section>
+<section class="wrap" id="gallery"><div class="row"><h2>Кадры из игры</h2><div class="arrows"><button class="prev circle" aria-label="Назад"><svg><use href="#arrow"/></svg></button><button class="next circle" aria-label="Вперёд"><svg><use href="#arrow"/></svg></button></div></div>
+<div id="film"></div></section>
 <footer class="wrap"><a class="brand" href="#home"><svg><use href="#mark"/></svg>SUMMIT</a><span>© 2026 &nbsp; Beyond the Limit</span><button id="credits">О проекте</button></footer>
 <dialog id="modal"><button class="circle dismiss" aria-label="Закрыть"><svg><use href="#close"/></svg></button>
+<section id="guide" hidden>
+<small>SUMMIT &nbsp; / &nbsp; Старт</small><h2>На чём играешь?</h2>
+<div id="devices">
+<button data-device="ios"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 5h4m-3 14h2"/></svg>iPhone / iPad</button>
+<button data-device="android"><svg viewBox="0 0 24 24"><path d="m7 6-2-3m12 3 2-3M2 16a10 10 0 0 1 20 0ZM8 12h.2M16 12h.2M5 19h14"/></svg>Android</button>
+<button data-device="pc"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4M7 21h10"/></svg>Компьютер</button>
+</div>
+<div id="how" aria-live="polite"></div><label id="lite-toggle"><input type="checkbox" id="lite-mode"><span></span>Лёгкий режим</label>
+<button id="go" class="primary">Начать игру <svg><use href="#arrow"/></svg></button>
+</section>
 <section id="install" hidden><h2>Установка</h2><h3>iPhone и iPad</h3><p>Открой сайт в Safari. Нажми «Поделиться», затем «На экран Домой». Выбери «Открыть как веб-приложение» и нажми «Добавить».</p>
 <h3>Android</h3><p>Открой сайт в Chrome. В меню ⋮ выбери «Установить приложение» или «Добавить на главный экран» и подтверди.</p>
 <button class="primary" id="installprompt" hidden>Установить приложение</button>
-<p>Для запуска нужен интернет. На телефоне игра работает в горизонтальном положении. Чтобы установить игру с прежними сохранениями и онлайном, <a href="https://summit-beyond-limit-74k.fancywolf131073.chatgpt.site/?v=10">открой официальный игровой сервер</a>.</p></section>
-<section id="about" hidden><h2>О проекте</h2><p>SUMMIT — симулятор альпинизма на Godot. Поднимись на вершину и вернись в лагерь. Игра V9 доступна прямо на GitHub в одиночном режиме. Сохранения на GitHub отдельные от сохранений прежнего адреса. Для кооператива и старого прогресса используется действующий игровой сервер SUMMIT.</p><p>Обложка — иллюстрация, созданная с помощью ИИ. Кадры галереи сняты в игре с отключённым интерфейсом. Рельеф адаптирован для игры и не предназначен для навигации.</p><p>Mapzen Terrain Tiles · SRTM &amp; GMTED2010 data courtesy of the U.S. Geological Survey. Europe terrain data produced using Copernicus data and information funded by the European Union — EU-DEM layers.</p></section>
+<p>Для запуска нужен интернет. На телефоне игра работает в горизонтальном положении.</p></section>
+<section id="about" hidden><h2>О проекте</h2><p>SUMMIT — симулятор альпинизма на Godot. Поднимись на вершину и вернись в лагерь. Соло-прогресс хранится на этом устройстве отдельно от онлайн-экспедиций.</p><p>Обложка — иллюстрация, созданная с помощью ИИ. Кадры галереи сняты в игре с отключённым интерфейсом. Рельеф адаптирован для игры и не предназначен для навигации.</p><p>Mapzen Terrain Tiles · SRTM &amp; GMTED2010 data courtesy of the U.S. Geological Survey. Europe terrain data produced using Copernicus data and information funded by the European Union — EU-DEM layers.</p></section>
 <section id="viewer" hidden><img alt=""><div class="row"><span id="caption"></span><div class="arrows"><button class="circle prev" aria-label="Предыдущий кадр"><svg><use href="#arrow"/></svg></button><button class="circle next" aria-label="Следующий кадр"><svg><use href="#arrow"/></svg></button></div></div></section></dialog>
 <audio id="wind" loop preload="none" src="./wind.mp3"></audio>
 </main>
-<script src="./expedition10.js" defer></script>
+<script src="./expedition11.js" defer></script>
 <div id="game"><div id="edges" aria-hidden="true"></div>
 <canvas id="canvas" tabindex="0" aria-label="SUMMIT. Восхождение в горах."></canvas></div>
 <div id="loading"><img class="mark" alt="" src="./summit-180.png"><b>SUMMIT</b><div class="subtitle">BEYOND THE LIMIT</div><div class="track"><div id="fill"></div></div>
@@ -124,7 +139,7 @@ body.welcome #game,body.welcome #loading,body.welcome #rotate{display:none}
 <script>
 (() => {
   const intro=document.getElementById('intro');
-  const start=document.getElementById('startgame');
+
   const install=document.getElementById('installprompt');
   let started=false, promptEvent=null;
   const lite=document.getElementById('lite-mode');
@@ -151,7 +166,7 @@ body.welcome #game,body.welcome #loading,body.welcome #rotate{display:none}
     document.body.append(script);
   };
   window.summitStartGame=openGame;
-  start.addEventListener('click',openGame);
+  document.getElementById('go').addEventListener('click',openGame);
   document.getElementById('net-welcome').addEventListener('click',()=>window.summitOnline.open());
   window.addEventListener('beforeinstallprompt',event=>{
     event.preventDefault(); promptEvent=event; install.hidden=false;
