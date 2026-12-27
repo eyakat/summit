@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0b1b2b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SUMMIT">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="description" content="Трёхмерная экспедиция от лагеря до вершины и обратно. Соло или с командой.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="./summit-180.png">
+<link rel="icon" sizes="192x192" type="image/png" href="./summit-192.png">
+<title>SUMMIT · Beyond the Limit</title>
+<style>
+*{box-sizing:border-box;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100%;overscroll-behavior:none;overflow:hidden;margin:0;background:#0b1b2b;color:white;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+#game{position:fixed;inset:0;touch-action:none;overflow:hidden;height:100%;height:100dvh}
+#canvas{width:100%;height:100%;display:block;outline:none;touch-action:none}
+#edges{position:absolute;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+#loading,#rotate{position:fixed;inset:0;display:grid;align-content:center;justify-items:center;padding:max(env(safe-area-inset-top),18px) 9vw max(env(safe-area-inset-bottom),18px);background:#0b1b2b;text-align:center;gap:8px}
+#loading{transition:opacity .25s}
+.mark{width:clamp(68px,20vh,128px);margin-bottom:-4px}
+b{font-weight:850;font-size:clamp(31px,8.8vh,64px);line-height:1;letter-spacing:.045em}
+.subtitle{font-size:clamp(10px,2.2vh,15px);letter-spacing:.34em;padding-left:.34em;font-weight:600}
+.track{margin:clamp(12px,4vh,34px) 0 4px;width:min(52vw,320px);background:#34465a;height:4px;overflow:hidden;border-radius:3px}
+#fill{height:100%;background:#ff803e;width:5%;transition:width .2s ease-out}
+#message{font-size:15px;color:#c5d8e7;line-height:1.42;max-width:36rem}
+button{font:600 17px inherit;border:0;border-radius:6px;background:#fc853d;color:#071320;padding:13px 26px;cursor:pointer}
+#rotate{display:none;gap:20px}
+#rotate strong{font-size:21px}
+#rotate p{color:#c5d8e7;line-height:1.45;margin:0;max-width:310px;font-size:15px}
+@media(orientation:portrait) and (pointer:coarse){#rotate{display:grid}}
+/* The welcome screen is independent of the game engine, so it loads immediately. */
+body.welcome{overflow:auto;background:#0b1b2b}
+body.welcome #game,body.welcome #loading,body.welcome #rotate{display:none}
+#net-dialog[hidden],#net-form[hidden],#net-wait[hidden],#net-start[hidden]{display:none!important}
+#net-dialog{position:fixed;inset:0;z-index:30;background:rgba(5,15,25,.89);overflow:auto;touch-action:pan-y;display:grid;place-items:center;padding:max(15px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(15px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
+.net-card{width:min(100%,660px);background:#10283b;border:1px solid #799ab355;border-radius:16px;padding:20px;box-shadow:0 12px 50px #0008;color:#eef8ff}
+.net-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.net-head h2{font-size:clamp(23px,4vw,36px);margin:0;letter-spacing:-.03em}
+.net-head small{color:#8edfff;font-size:12px;letter-spacing:.15em;font-weight:700}
+.net-close{background:#203e55;color:#fff;padding:6px 12px;font-size:20px;min-height:44px}
+.net-card label{display:block;color:#a8c9dd;font-size:14px;font-weight:650;margin-bottom:5px}
+.net-card input,.net-card select{box-sizing:border-box;width:100%;padding:12px 13px;background:#081827;border:1px solid #43657d;border-radius:8px;color:#fff;font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:44px;-webkit-user-select:text;user-select:text}
+.net-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.net-box{background:#0b1c2b;border:1px solid #ffffff19;border-radius:10px;padding:12px}
+.net-card button{min-height:44px;font:700 15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;border-radius:8px;padding:10px 12px;touch-action:manipulation}
+.net-card button:disabled{opacity:.42;cursor:not-allowed}
+.net-box button{width:100%;margin-top:8px}
+.net-secondary{background:#28485e;color:#eff8ff}
+#net-status{font-size:14px;color:#c5d8e7;line-height:1.35;min-height:20px;margin:8px 0 0}
+.net-roomline{display:flex;gap:10px;justify-content:space-between;align-items:center}
+#net-room-code{font-size:32px;letter-spacing:.17em;font-weight:850;font-variant-numeric:tabular-nums;color:#ffad72}
+#net-info{font-size:15px;color:#c3d7e5;margin:6px 0}
+#net-players{list-style:none;padding:0;margin:6px 0 12px;display:grid;gap:5px}
+#net-players li{display:flex;align-items:center;justify-content:space-between;background:#0b1d2c;border-radius:6px;padding:8px 10px;font-size:15px}
+#net-players small{color:#82d8c6;font-size:12px}
+.net-actions{display:flex;gap:10px;justify-content:flex-end}
+@media(max-width:500px){.net-grid{grid-template-columns:1fr}.net-card{padding:15px}}
+@media(orientation:landscape) and (max-height:430px){.net-card{padding:12px 16px}.net-head{margin-bottom:5px}.net-grid{margin:8px 0}.net-box{padding:8px}#net-dialog{place-items:center}}
+#retry-lite{color:#fff;background:#36556c}#retry-lite[hidden],#retry[hidden]{display:none!important}
+</style>
+<link rel="preload" href="./anton.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="./expedition10.css">
+</head>
+<body class="welcome">
+<main id="intro">
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="mark" viewBox="0 0 58 38"><path fill="currentColor" stroke="none" d="M0 35 21 5l5 8-4 6-1-3L9 35zm14 0L34 2l23 33H46L34 14 22 35zm14 0 7-11 7 11Z"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M15 4h5v5m-6 1 6-6M9 20H4v-5m6-1-6 6"/></symbol>
+<symbol id="friends" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20v-1a7 5 0 0 1 14 0v1M16 5a3.3 3.3 0 0 1 0 6.4m2 3q4 1 4 5"/></symbol>
+</defs></svg>
+<section id="home">
+<div class="landscape"><img src="./summit-dawn.webp" fetchpriority="high" alt=""><div class="glow"></div><canvas id="snow"></canvas></div>
+<header class="wrap"><a class="brand" href="#home"><svg><use href="#mark"/></svg>SUMMIT</a>
+<nav><a href="#home" class="active">Главная</a><a href="#gallery">Галерея</a><a href="#peaks">Вершины</a></nav>
+<div class="tools"><button id="sound" class="circle" aria-pressed="false" aria-label="Включить звук ветра" title="Звук ветра"><span></span><span></span><span></span><span></span><span></span></button>
+<button class="install" id="instructions"><svg><use href="#down"/></svg>Установить</button>
+<button id="burger" aria-label="Меню" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M2 7h20M2 16h20"/></svg></button></div></header>
+<div class="wrap stage"><div class="copy">
+<h1>SUMMIT</h1>
+<div class="strap">BEYOND THE LIMIT</div>
+<p>Покори восемь легендарных вершин мира<br class="wide"> в одиночку или в команде до 6 игроков.</p>
+<div class="actions"><button id="startgame" class="primary"><svg viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 4Q5 1 8 3l13 8q1.5 1 0 2L8 21q-3 2-3-1Z"/></svg>Начать игру</button>
+<button id="net-welcome" class="glass"><svg><use href="#friends"/></svg>Онлайн с друзьями</button></div>
+<label id="lite-toggle"><input type="checkbox" id="lite-mode"><span></span>Лёгкий режим</label>
+<a class="saved-link" href="https://summit-beyond-limit-74k.fancywolf131073.chatgpt.site/?v=10&amp;play=1">Открыть прежние сохранения</a><p class="host-note">Соло на GitHub · Онлайн на игровом сервере</p>
+</div></div>
+<div class="locator"><svg viewBox="0 0 24 24"><path d="M12 22S4.5 14 4.5 9.5a7.5 7.5 0 1 1 15 0C19.5 14 12 22 12 22Z"/><circle cx="12" cy="9.5" r="2.7"/></svg>Эверест <i></i> 8 849 м</div>
+<a class="scroll" href="#gallery" aria-label="К галерее"><svg viewBox="0 0 24 24"><path d="m5 5 7 7 7-7m-14 7 7 7 7-7"/></svg></a>
+</section>
+<section class="wrap" id="gallery"><div class="row"><h2>Кадры из игры</h2><div class="arrows"><button class="prev circle" aria-label="Назад"><svg><use href="#arrow"/></svg></button><button class="next circle" aria-label="Вперёд"><svg><use href="#arrow"/></svg></button></div></div>
+<div id="film"></div></section>
+<section class="wrap" id="peaks"><div class="row"><h2>Вершины</h2><div class="arrows"><small id="number"></small><button class="prev circle" aria-label="Предыдущая вершина"><svg><use href="#arrow"/></svg></button><button class="next circle" aria-label="Следующая вершина"><svg><use href="#arrow"/></svg></button></div></div>
+<div class="atlas"><div id="map"><canvas id="relief" aria-label="Модель рельефа. Проведи по ней, чтобы повернуть"></canvas><div class="hint">↔ &nbsp; Вращай рельеф</div></div>
+<div class="details" aria-live="polite"><small id="range"></small><h3 id="mountain"></h3><div id="facts"></div><p id="route"></p><button class="glass" id="makeRoom"><svg><use href="#friends"/></svg>Собрать команду</button></div></div>
+<div id="tabs"></div></section>
+<footer class="wrap"><a class="brand" href="#home"><svg><use href="#mark"/></svg>SUMMIT</a><span>© 2026 &nbsp; Beyond the Limit</span><button id="credits">О проекте</button></footer>
+<dialog id="modal"><button class="circle dismiss" aria-label="Закрыть"><svg><use href="#close"/></svg></button>
+<section id="install" hidden><h2>Установка</h2><h3>iPhone и iPad</h3><p>Открой сайт в Safari. Нажми «Поделиться», затем «На экран Домой». Выбери «Открыть как веб-приложение» и нажми «Добавить».</p>
+<h3>Android</h3><p>Открой сайт в Chrome. В меню ⋮ выбери «Установить приложение» или «Добавить на главный экран» и подтверди.</p>
+<button class="primary" id="installprompt" hidden>Установить приложение</button>
+<p>Для запуска нужен интернет. На телефоне игра работает в горизонтальном положении. Чтобы установить игру с прежними сохранениями и онлайном, <a href="https://summit-beyond-limit-74k.fancywolf131073.chatgpt.site/?v=10">открой официальный игровой сервер</a>.</p></section>
+<section id="about" hidden><h2>О проекте</h2><p>SUMMIT — симулятор альпинизма на Godot. Поднимись на вершину и вернись в лагерь. Игра V9 доступна прямо на GitHub в одиночном режиме. Сохранения на GitHub отдельные от сохранений прежнего адреса. Для кооператива и старого прогресса используется действующий игровой сервер SUMMIT.</p><p>Обложка — иллюстрация, созданная с помощью ИИ. Кадры галереи сняты в игре с отключённым интерфейсом. Рельеф адаптирован для игры и не предназначен для навигации.</p><p>Mapzen Terrain Tiles · SRTM &amp; GMTED2010 data courtesy of the U.S. Geological Survey. Europe terrain data produced using Copernicus data and information funded by the European Union — EU-DEM layers.</p></section>
+<section id="viewer" hidden><img alt=""><div class="row"><span id="caption"></span><div class="arrows"><button class="circle prev" aria-label="Предыдущий кадр"><svg><use href="#arrow"/></svg></button><button class="circle next" aria-label="Следующий кадр"><svg><use href="#arrow"/></svg></button></div></div></section></dialog>
+<audio id="wind" loop preload="none" src="./wind.mp3"></audio>
+</main>
+<script src="./expedition10.js" defer></script>
+<div id="game"><div id="edges" aria-hidden="true"></div>
+<canvas id="canvas" tabindex="0" aria-label="SUMMIT. Восхождение в горах."></canvas></div>
+<div id="loading"><img class="mark" alt="" src="./summit-180.png"><b>SUMMIT</b><div class="subtitle">BEYOND THE LIMIT</div><div class="track"><div id="fill"></div></div>
+<div id="message" role="status">Подготовка базового лагеря</div><button id="retry" hidden>Повторить</button><button id="retry-lite" hidden>Лёгкий режим</button></div>
+<section id="rotate"><img class="mark" alt="" src="./summit-180.png"><strong>Поверните телефон</strong><p>Для игры нужен горизонтальный экран. Если поворот заблокирован, отключите блокировку ориентации.</p></section>
+
+<section id="net-dialog" hidden role="dialog" aria-modal="true" aria-label="Онлайн-экспедиция"><div class="net-card"><div class="net-head"><div><small>SUMMIT CO-OP · 6 ИГРОКОВ</small><h2>Онлайн</h2></div><button id="net-close" class="net-close" aria-label="Закрыть">✕</button></div><p>Комнаты и прежний онлайн-прогресс работают на действующем игровом сервере SUMMIT. Переход не создаёт новый аккаунт.</p><div class="net-grid"><div class="net-box"><label>Создать комнату</label><p>Открой сервер и нажми «Онлайн с друзьями».</p><button id="net-create">Перейти на сервер</button></div><div class="net-box"><label for="net-code">Код комнаты друга</label><input id="net-code" maxlength="6" placeholder="ABC123" autocapitalize="characters" autocomplete="off" spellcheck="false"><button id="net-join" class="net-secondary">Войти по коду</button></div></div><select id="net-mountain" hidden><option value="0">Белуха</option><option value="1">Эверест</option><option value="2">К2</option><option value="3">Латок II</option><option value="4">Эльбрус</option><option value="5">Казбек</option><option value="6">Монблан</option><option value="7">Маттерхорн</option></select><p id="net-status" role="status">Онлайн откроется на прежнем адресе.</p></div></section>
+<script src="./online-v10.js"></script>
+
+<noscript>Для игры необходим JavaScript.</noscript>
+<script>
+(() => {
+  const intro=document.getElementById('intro');
+  const start=document.getElementById('startgame');
+  const install=document.getElementById('installprompt');
+  let started=false, promptEvent=null;
+  const lite=document.getElementById('lite-mode');
+  try{lite.checked=new URLSearchParams(location.search).get('lite')==='1'||localStorage.getItem('summit-lite')==='1'}catch{}
+  window.summitLite=lite.checked;
+  lite.addEventListener('change',()=>{window.summitLite=lite.checked;try{localStorage.setItem('summit-lite',lite.checked?'1':'0')}catch{}});
+  const openGame=()=>{
+    if(started)return;
+    started=true;
+    intro.hidden=true;
+    document.getElementById('wind').pause();
+    document.getElementById('modal').close();
+    document.body.classList.remove('welcome');
+    window.scrollTo(0,0);
+    const script=document.createElement('script');
+    script.src='./boot-7beeacd66461.js';
+    script.onerror=()=>{
+      document.getElementById('message').textContent='Не удалось загрузить игру. Проверьте интернет.';
+      document.getElementById('retry').hidden=false;
+      document.getElementById('retry').onclick=()=>location.reload();
+      document.getElementById('retry-lite').hidden=false;
+      document.getElementById('retry-lite').onclick=()=>{const u=new URL(location.href);u.searchParams.set('play','1');u.searchParams.set('lite','1');location.replace(u.href);};
+    };
+    document.body.append(script);
+  };
+  window.summitStartGame=openGame;
+  start.addEventListener('click',openGame);
+  document.getElementById('net-welcome').addEventListener('click',()=>window.summitOnline.open());
+  window.addEventListener('beforeinstallprompt',event=>{
+    event.preventDefault(); promptEvent=event; install.hidden=false;
+  });
+  install.addEventListener('click',async()=>{
+    if(!promptEvent)return;
+    const prompt=promptEvent;promptEvent=null;
+    await prompt.prompt();install.hidden=true;
+  });
+  window.addEventListener('appinstalled',()=>{install.hidden=true;});
+  // Keep the original identity and engine paths. The home-screen app goes
+  // straight to the game; visitors in a regular tab see the install guide.
+  const invite=(new URLSearchParams(location.search).get('room')||'').trim().toUpperCase();
+  const invited=/^[A-HJ-NP-Z2-9]{6}$/.test(invite);
+  const resuming=window.summitOnline?.resume()===true;
+  if(invited&&!resuming)window.summitOnline?.open(invite);
+  if(!resuming&&!invited&&(navigator.standalone===true || matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches || new URLSearchParams(location.search).get('play')==='1')) openGame();
+  // Fast registration: the worker no longer downloads the engine up front.
+  if('serviceWorker' in navigator && isSecureContext) navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).catch(()=>{});
+})();
+</script>
+</body></html>
