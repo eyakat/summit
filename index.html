@@ -85,7 +85,7 @@ body.welcome #game,body.welcome #loading,body.welcome #rotate{display:none}
 <button class="install" id="instructions"><svg><use href="#down"/></svg>Установить</button>
 <button id="burger" aria-label="Меню" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M2 7h20M2 16h20"/></svg></button></div></header>
 <div class="wrap stage"><div class="copy">
-<div class="status" role="status"><i></i><span id="health">Проверка сайта игры</span><em></em><svg viewBox="0 0 20 18"><path d="M2 16v-2m5 2V9m5 7V6m5 10V2"/></svg><span id="latency">— мс</span></div>
+<div class="status" role="status"><i></i><span id="health">Проверка сервера</span><em></em><svg viewBox="0 0 20 18"><path d="M2 16v-2m5 2V9m5 7V6m5 10V2"/></svg><span id="latency">— мс</span></div>
 <h1 aria-label="SUMMIT"><svg viewBox="0 0 638 100" aria-hidden="true"><defs><linearGradient id="steel" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".54" stop-color="#effaff"/><stop offset="1" stop-color="#afd1e4"/></linearGradient></defs>
 <g fill="url(#steel)" stroke="none">
 <path d="M0 78h73V61H14L0 47V14L14 0h83v22H24v17h59l14 14v33L83 100H0Z"/>
@@ -93,10 +93,11 @@ body.welcome #game,body.welcome #loading,body.welcome #rotate{display:none}
 <path id="letter" d="M225 100V0h26l36 51 36-51h26v100h-25V40l-32 46h-10l-32-46v60Z"/>
 <use href="#letter" x="139"/><path d="M504 0h26v100h-26zM543 0h95v23h-35v77h-25V23h-35Z"/></g></svg></h1>
 <div class="strap">BEYOND THE LIMIT</div>
-<p>Покори восемь легендарных вершин мира<br class="wide"> в одиночку или в команде до 6 игроков.</p>
+<p>Исследуй восемь гор с дроном в режиме «Открытый массив»<br class="wide"> или отправляйся в экспедицию с командой до 6 игроков.</p>
 <div class="actions"><button id="startgame" aria-label="PLAY NOW — Начать игру" class="primary"><svg viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 4Q5 1 8 3l13 8q1.5 1 0 2L8 21q-3 2-3-1Z"/></svg>PLAY NOW</button>
 <button id="net-welcome" class="glass"><svg><use href="#friends"/></svg>Онлайн с друзьями</button></div>
-<a class="saved-link" href="https://summit-beyond-limit-74k.fancywolf131073.chatgpt.site/?v=12&amp;play=1">Открыть прежние сохранения</a><p class="host-note">Соло на GitHub · Онлайн на игровом сервере</p>
+<a class="saved-link" href="https://summit-beyond-limit-74k.fancywolf131073.chatgpt.site/?v=13&amp;play=1">Открыть прежние сохранения</a><p class="host-note">Соло на GitHub · Онлайн на игровом сервере</p>
+
 </div></div>
 <div class="beacon" aria-hidden="true"><i></i><div>Эверест <span>8 849 м</span></div></div>
 <a class="scroll" href="#peaks" aria-label="К моделям гор"><svg viewBox="0 0 24 24"><path d="m5 5 7 7 7-7m-14 7 7 7 7-7"/></svg></a>
@@ -123,11 +124,11 @@ body.welcome #game,body.welcome #loading,body.welcome #rotate{display:none}
 <h3>Android</h3><p>Открой сайт в Chrome. В меню ⋮ выбери «Установить приложение» или «Добавить на главный экран» и подтверди.</p>
 <button class="primary" id="installprompt" hidden>Установить приложение</button>
 <p>Для запуска нужен интернет. На телефоне игра работает в горизонтальном положении.</p></section>
-<section id="about" hidden><h2>О проекте</h2><p>SUMMIT — симулятор альпинизма на Godot. Поднимись на вершину и вернись в лагерь. Соло-прогресс хранится на этом устройстве отдельно от онлайн-экспедиций.</p><p>Обложка — иллюстрация, созданная с помощью ИИ. Кадры галереи сняты в игре с отключённым интерфейсом. Рельеф адаптирован для игры и не предназначен для навигации.</p><p>Mapzen Terrain Tiles · SRTM &amp; GMTED2010 data courtesy of the U.S. Geological Survey. Europe terrain data produced using Copernicus data and information funded by the European Union — EU-DEM layers.</p></section>
+<section id="about" hidden><h2>SUMMIT · V13</h2><p>«Открытый массив» доступен в главном меню игры. Выбери гору и дрон. В полевом журнале можно сделать привал или сохранить экспедицию. Онлайн использует классические маршруты.</p><p>Массивы построены по цифровым моделям высот с шагом 25–34 м. Перепады сохранены в едином масштабе внутри каждой карты. Отметки высотомера сдвинуты до каталожной высоты пика. Лагеря и мелкие детали вымышлены.</p><p>SUMMIT — симулятор альпинизма на Godot. Поднимись на вершину и вернись в лагерь. Соло-прогресс хранится на этом устройстве отдельно от онлайн-экспедиций.</p><p>Обложка — иллюстрация, созданная с помощью ИИ. Кадры галереи сняты в игре с отключённым интерфейсом. Рельеф адаптирован для игры и не предназначен для навигации.</p><p>Mapzen Terrain Tiles · SRTM &amp; GMTED2010 data courtesy of the U.S. Geological Survey. Europe terrain data produced using Copernicus data and information funded by the European Union — EU-DEM layers.</p></section>
 <section id="viewer" hidden><img alt=""><div class="row"><span id="caption"></span><div class="arrows"><button class="circle prev" aria-label="Предыдущий кадр"><svg><use href="#arrow"/></svg></button><button class="circle next" aria-label="Следующий кадр"><svg><use href="#arrow"/></svg></button></div></div></section></dialog>
 <audio id="wind" loop preload="none" src="./wind.mp3"></audio>
 </main>
-<script src="./expedition11.js" defer></script>
+<script src="./expedition13.js" defer></script>
 <div id="game"><div id="edges" aria-hidden="true"></div>
 <canvas id="canvas" tabindex="0" aria-label="SUMMIT. Восхождение в горах."></canvas></div>
 <div id="loading"><img class="mark" alt="" src="./ice-180.png"><b>SUMMIT</b><div class="subtitle">BEYOND THE LIMIT</div><div class="track"><div id="fill"></div></div>
@@ -157,7 +158,7 @@ body.welcome #game,body.welcome #loading,body.welcome #rotate{display:none}
     document.body.classList.remove('welcome');
     window.scrollTo(0,0);
     const script=document.createElement('script');
-    script.src='./boot-0730973cff64.js';
+    script.src='./boot-f0350adcd73f.js';
     script.onerror=()=>{
       document.getElementById('message').textContent='Не удалось загрузить игру. Проверьте интернет.';
       document.getElementById('retry').hidden=false;
